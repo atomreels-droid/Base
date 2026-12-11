@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>BASE — базовая одежда унисекс</title>
+<meta name="claude:search" content="Интернет-магазин BASE: минималистичная базовая одежда унисекс. Каталог футболок, худи, брюк, курток, термобелья, носков, перчаток, шапок и спортивной одежды с фильтрами по категории, цвету и размеру, сортировкой и корзиной. Строгий светлый дизайн в стиле современных минимал-брендов.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--fg:#1a1a18;--mut:#74726c;--line:#dedbd3;--card:#ecE9e1;--acc:#1a1a18;--accfg:#f6f4ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#efede6;--mut:#99968e;--line:#2c2b28;--card:#1f1e1c;--acc:#efede6;--accfg:#141413;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--fg:#efede6;--mut:#99968e;--line:#2c2b28;--card:#1f1e1c;--acc:#efede6;--accfg:#141413;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.3em;font-size:18px}
+.cartbtn{border:1px solid var(--fg);padding:8px 16px;border-radius:99px;font-size:14px}
+.hero{padding:72px 24px 48px;max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(36px,7vw,76px);line-height:1;font-weight:500;letter-spacing:-.03em;max-width:12ch}
+.hero p{color:var(--mut);margin-top:20px;max-width:42ch}
+.bar{max-width:1200px;margin:auto;padding:0 24px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);padding:6px 14px;border-radius:99px;font-size:14px}
+.chip.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.sw{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);padding:0}
+.sw.on{outline:2px solid var(--fg);outline-offset:2px}
+select{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.sp{flex:1}
+.grid{max-width:1200px;margin:auto;padding:0 24px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 20px}
+.pic{background:var(--card);aspect-ratio:4/5;display:grid;place-items:center;border-radius:4px}
+.pic svg{width:62%;stroke:rgba(0,0,0,.25);stroke-width:1.2;stroke-linejoin:round}
+.meta{display:flex;justify-content:space-between;margin-top:10px;gap:8px}
+.meta small{color:var(--mut);display:block}
+.sizes{display:flex;gap:4px;margin:10px 0}
+.sz{border:1px solid var(--line);min-width:34px;padding:3px 0;font-size:13px;border-radius:4px}
+.sz.on{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.add{width:100%;border:1px solid var(--fg);padding:9px;border-radius:4px}
+.add:hover{background:var(--fg);color:var(--bg)}
+.empty{grid-column:1/-1;color:var(--mut);padding:40px 0}
+footer{border-top:1px solid var(--line);padding:32px 24px;color:var(--mut);text-align:center;font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:9}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:10;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px))}
+.dr.on{transform:none}
+.dr h2{font-weight:500;display:flex;justify-content:space-between;margin-bottom:12px}
+.items{flex:1;overflow:auto}
+.it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.th{width:56px;height:70px;border-radius:3px;flex:none}
+.it div{flex:1}.it small{color:var(--mut)}
+.q{display:inline-flex;gap:10px;align-items:center;margin-top:4px}
+.q button{border:1px solid var(--line);width:24px;height:24px;border-radius:50%}
+.tot{display:flex;justify-content:space-between;font-weight:600;padding:16px 0}
+.buy{background:var(--acc);color:var(--accfg);width:100%;padding:13px;border-radius:4px}
+.ok{text-align:center;margin:auto;color:var(--mut)}.ok b{display:block;color:var(--fg);font-size:20px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="logo">BASE</div><button class="cartbtn" id="cb">Корзина · <span id="cc">0</span></button></header>
+<section class="hero"><h1>Базовая одежда без лишнего.</h1><p>Плотный хлопок, чистый крой, спокойные цвета. Вещи для всех, которые сочетаются между собой.</p></section>
+<div class="bar">
+<div class="chips" id="cats"></div>
+<div class="chips" id="cols"></div>
+<span class="sp"></span>
+<select id="size"><option value="">Любой размер</option></select>
+<select id="sort"><option value="0">По умолчанию</option><option value="1">Цена: по возрастанию</option><option value="2">Цена: по убыванию</option></select>
+</div>
+<main class="grid" id="grid"></main>
+<footer>© BASE. Доставка по Узбекистану · Возврат 14 дней</footer>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr"><h2>Корзина <button id="x">✕</button></h2><div class="items" id="items"></div><div id="foot"></div></aside>
+<script>
+const COL={"Белый":"#f1efea","Чёрный":"#1c1c1c","Серый":"#9a9a96","Бежевый":"#cdbfa6","Оливковый":"#6b705c"};
+const SH={
+"Футболки":'<path d="M30 18 42 14Q50 22 58 14L70 18 90 34 80 46 70 40V88H30V40L20 46 10 34Z"/>',
+"Худи":'<path d="M28 20Q50 2 72 20L92 60 80 66 72 46V90H28V46L20 66 8 60Z"/><path d="M38 66H62V80H38Z" fill="none"/>',
+"Брюки":'<path d="M30 10H70L76 92H54L50 38 46 92H24Z"/>',
+"Куртки":'<path d="M30 14 44 10 50 20 56 10 70 14 92 36 84 70 74 66 72 92H28L26 66 16 70 8 36Z"/><path d="M50 20V92" fill="none"/>',
+"Термобельё":'<path d="M34 14 44 12Q50 18 56 12L66 14 88 70 78 74 66 44V90H34V44L22 74 12 70Z"/>',
+"Носки":'<path d="M38 10H62V54L82 70Q88 84 74 88H44Q34 88 36 76L38 54Z"/><path d="M38 20H62" fill="none"/>',
+"Перчатки":'<path d="M30 52 28 30Q28 24 34 26L38 44V14Q38 8 44 10L46 40 48 8Q48 2 54 4L56 40 60 14Q62 8 66 12L66 44 72 30Q76 26 80 30L76 62Q74 76 62 82V92H38V82Q30 74 30 52Z"/>',
+"Шапки":'<path d="M24 62Q24 22 50 20Q76 22 76 62Z"/><rect x="20" y="62" width="60" height="14" rx="3"/><circle cx="50" cy="16" r="5"/>',
+"Шорты":'<path d="M26 20H74L80 66H54L50 44 46 66H20Z"/>',
+"Лосины":'<path d="M32 10H68L70 92H54L50 40 46 92H30Z"/>'};
+const CATS=["Футболки","Худи","Брюки","Куртки","Термобельё","Носки","Перчатки","Шапки","Спорт"];
+const P=[
+["Футболка классическая","Футболки","Белый",189000],["Футболка классическая","Футболки","Чёрный",189000],["Футболка оверсайз","Футболки","Серый",229000],["Футболка оверсайз","Футболки","Бежевый",229000],
+["Худи плотное","Худи","Чёрный",459000],["Худи плотное","Худи","Серый",459000],["Худи на молнии","Худи","Оливковый",499000],
+["Брюки прямые","Брюки","Бежевый",389000],["Брюки карго","Брюки","Оливковый",429000],["Брюки прямые","Брюки","Чёрный",389000],
+["Куртка-рубашка","Куртки","Бежевый",579000],["Куртка бомбер","Куртки","Чёрный",689000],
+["Термо лонгслив","Термобельё","Чёрный",259000],["Термо лонгслив","Термобельё","Серый",259000],["Термо кальсоны","Термобельё","Чёрный",239000,"Лосины"],
+["Носки базовые, 3 пары","Носки","Белый",69000],["Носки базовые, 3 пары","Носки","Чёрный",69000],["Носки базовые, 3 пары","Носки","Серый",69000],["Носки шерстяные","Носки","Бежевый",89000],
+["Перчатки флисовые","Перчатки","Чёрный",119000],["Перчатки шерстяные","Перчатки","Серый",139000],["Перчатки утеплённые","Перчатки","Оливковый",159000],
+["Шапка бини","Шапки","Чёрный",99000],["Шапка бини","Шапки","Бежевый",99000],["Шапка бини","Шапки","Серый",99000],
+["Футболка спортивная","Спорт","Серый",199000,"Футболки"],["Лосины спортивные","Спорт","Чёрный",299000,"Лосины"],["Шорты спортивные","Спорт","Чёрный",219000,"Шорты"],["Шорты спортивные","Спорт","Оливковый",219000,"Шорты"],["Худи спортивное","Спорт","Серый",429000,"Худи"],["Джоггеры","Спорт","Серый",369000,"Брюки"]
+].map((p,i)=>({id:i,name:p[0],cat:p[1],col:p[2],price:p[3],sh:p[4]}));
+const SZ=["XS","S","M","L","XL"];
+const SX={"Носки":["35–38","39–42","43–46"],"Перчатки":["S","M","L"],"Шапки":["Единый"]};
+const szs=c=>SX[c]||SZ;
+const dz=p=>pick[p.id]||(szs(p.cat).includes("M")?"M":szs(p.cat)[Math.floor(szs(p.cat).length/2)]);
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" сум";
+let f={cat:"",col:"",size:"",sort:"0"},cart=[],pick={};
+function chips(){
+ const cats=["Все",...CATS];
+ $("cats").innerHTML=cats.map(c=>`<button class="chip ${(f.cat||"Все")==c?"on":""}" data-c="${c}">${c}</button>`).join("");
+ $("cols").innerHTML=Object.entries(COL).map(([n,h])=>`<button class="sw ${f.col==n?"on":""}" title="${n}" aria-label="${n}" data-k="${n}" style="background:${h}"></button>`).join("");
+}
+function render(){
+ chips();
+ let l=P.filter(p=>(!f.cat||p.cat==f.cat)&&(!f.col||p.col==f.col));
+ if(f.sort=="1")l.sort((a,b)=>a.price-b.price);if(f.sort=="2")l.sort((a,b)=>b.price-a.price);
+ $("grid").innerHTML=l.length?l.map(p=>{const s=dz(p);return `<article><div class="pic"><svg viewBox="0 0 100 100" style="fill:${COL[p.col]}">${SH[p.sh||p.cat]}</svg></div>
+ <div class="meta"><div>${p.name}<small>${p.col}</small></div><div>${fmt(p.price)}</div></div>
+ <div class="sizes">${szs(p.cat).map(z=>`<button class="sz ${z==s?"on":""}" data-p="${p.id}" data-z="${z}">${z}</button>`).join("")}</div>
+ <button class="add" data-a="${p.id}">В корзину</button></article>`}).join(""):'<p class="empty">Ничего не найдено. Попробуйте изменить фильтры.</p>';
+}
+function drawer(done){
+ const n=cart.reduce((s,i)=>s+i.q,0);$("cc").textContent=n;
+ if(done){$("items").innerHTML='<div class="ok"><b>Спасибо за заказ!</b>Мы свяжемся с вами для подтверждения.</div>';$("foot").innerHTML="";return}
+ $("items").innerHTML=cart.length?cart.map((i,k)=>{const p=P[i.id];return `<div class="it"><div class="th" style="background:${COL[p.col]}"></div><div>${p.name}<br><small>${p.col} · ${i.z}</small><br><span class="q"><button data-m="${k}">−</button>${i.q}<button data-n="${k}">+</button></span></div><div>${fmt(p.price*i.q)}</div></div>`}).join(""):'<p class="empty">Корзина пуста.</p>';
+ $("foot").innerHTML=cart.length?`<div class="tot"><span>Итого</span><span>${fmt(cart.reduce((s,i)=>s+P[i.id].price*i.q,0))}</span></div><button class="buy" id="buy">Оформить заказ</button>`:"";
+}
+function open(v){$("dr").classList.toggle("on",v);$("ov").classList.toggle("on",v)}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t){if(e.target.id=="ov")open(false);return}
+ const d=t.dataset;
+ if(d.c!==undefined){f.cat=d.c=="Все"?"":d.c;render()}
+ else if(d.k){f.col=f.col==d.k?"":d.k;render()}
+ else if(d.z){pick[d.p]=d.z;render()}
+ else if(d.a!==undefined){const id=+d.a,z=dz(P[id]),x=cart.find(i=>i.id==id&&i.z==z);x?x.q++:cart.push({id,z,q:1});drawer();open(true)}
+ else if(d.m!==undefined){const i=cart[+d.m];if(--i.q<1)cart.splice(+d.m,1);drawer()}
+ else if(d.n!==undefined){cart[+d.n].q++;drawer()}
+ else if(t.id=="buy"){cart=[];drawer(true);$("cc").textContent=0}
+ else if(t.id=="cb"){drawer();open(true)}
+ else if(t.id=="x")open(false);
+});
+SZ.forEach(z=>$("size").insertAdjacentHTML("beforeend",`<option>${z}</option>`));
+$("size").onchange=e=>{f.size=e.target.value;if(f.size)P.forEach(p=>{if(szs(p.cat).includes(f.size))pick[p.id]=f.size});render()};
+$("sort").onchange=e=>{f.sort=e.target.value;render()};
+render();drawer();
+</script>
+</body>
+</html>
